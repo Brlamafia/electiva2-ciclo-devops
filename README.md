@@ -48,3 +48,9 @@ El repositorio utiliza los siguientes secretos de GitHub Actions:
 - `RENDER_SERVICE_ID`: identificador del servicio web de Render.
 
 Las credenciales no se almacenan en el código ni en el historial de Git.
+
+## Producción
+
+- Aplicación: https://electiva2-ciclo-devops.onrender.com
+- Comprobación de salud: https://electiva2-ciclo-devops.onrender.com/health
+- Ejecuciones de GitHub Actions: https://github.com/Brlamafia/electiva2-ciclo-devops/actions/workflows/docker-render.yml
