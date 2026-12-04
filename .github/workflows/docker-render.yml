@@ -13,8 +13,29 @@ env:
   IMAGE_NAME: brlamafia/electiva2-ciclo-devops
 
 jobs:
+  pruebas:
+    name: Instalar dependencias y ejecutar pruebas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar prueba unitaria
+        run: pytest -v
+
   publicar-imagen:
     name: Publicar imagen en Docker Hub
+    needs: pruebas
     runs-on: ubuntu-latest
 
     steps:

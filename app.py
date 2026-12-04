@@ -38,14 +38,17 @@ PAGE = """<!doctype html>
 """
 
 
+def build_response(path):
+    """Devuelve el contenido y el tipo de respuesta para cada ruta."""
+    if path == "/health":
+        return b'{"status":"ok"}', "application/json"
+
+    return PAGE.encode("utf-8"), "text/html; charset=utf-8"
+
+
 class WebHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path == "/health":
-            content = b'{"status":"ok"}'
-            content_type = "application/json"
-        else:
-            content = PAGE.encode("utf-8")
-            content_type = "text/html; charset=utf-8"
+        content, content_type = build_response(self.path)
 
         self.send_response(200)
         self.send_header("Content-Type", content_type)

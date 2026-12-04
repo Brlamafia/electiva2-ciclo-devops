@@ -2,6 +2,19 @@
 
 Aplicación web sencilla escrita en Python y empaquetada en una imagen Docker.
 
+Este repositorio reúne la práctica final de DevOps: aplicación web, pruebas
+unitarias, contenedor Docker, publicación de la imagen y despliegue continuo.
+
+## Ejecutar las pruebas
+
+```bash
+pip install -r requirements.txt
+pytest -v
+```
+
+Las pruebas comprueban el contenido de la página principal y la respuesta de
+la ruta de salud `/health`.
+
 ## Construir la imagen
 
 ```bash
@@ -36,9 +49,11 @@ Imagen pública: https://hub.docker.com/r/brlamafia/electiva2-ciclo-devops
 
 El workflow `.github/workflows/docker-render.yml` se ejecuta con cada cambio enviado a la rama `main`:
 
-1. Construye la imagen para `linux/amd64`.
-2. Publica las etiquetas `latest` y el SHA del commit en Docker Hub.
-3. Solicita un nuevo despliegue mediante la API de Render.
+1. Instala las dependencias de Python.
+2. Ejecuta las pruebas unitarias con `pytest`.
+3. Construye la imagen para `linux/amd64`.
+4. Publica las etiquetas `latest` y el SHA del commit en Docker Hub.
+5. Solicita un nuevo despliegue mediante la API de Render.
 
 El repositorio utiliza los siguientes secretos de GitHub Actions:
 
